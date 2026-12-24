@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas</title>
+<meta name="claude:search" content="A Christmas letter page with falling snow. Open the red cover like a greeting card book and turn the pages to read a personal holiday message. Deep night-blue background and cream pages.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--night:#14213d;--paper:#fbf5e9;--ink:#3b2f2a;--red:#a4243b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#2b4270,var(--night) 70%);color:var(--paper);font-family:Lora,Georgia,serif;display:flex;flex-direction:column;align-items:center;padding:32px 18px;overflow-x:hidden;justify-content:center}
+h1{font:700 clamp(2.6rem,11vw,4.5rem) 'Dancing Script',cursive;margin:0 0 28px;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.book{position:relative;width:min(340px,88vw);height:500px;perspective:1600px;transition:rotate .8s ease;touch-action:pan-y pinch-zoom}
+.book.open{rotate:-4deg}
+.leaf{position:absolute;inset:0;border-radius:4px 14px 14px 4px;background:var(--paper);color:var(--ink);transform-origin:left center;transition:transform 1s ease,visibility 0s;backface-visibility:hidden;box-shadow:0 14px 34px #0007;padding:32px 26px;line-height:1.75;font-size:1.02rem;overflow-y:auto;cursor:pointer;border-left:6px solid #e0d0b0;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.leaf.turned{transform:rotateY(-105deg);visibility:hidden;transition:transform 1s ease,visibility 0s 1s}
+.cover{background:var(--red);color:var(--paper);border-left-color:#7c1b2e;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cover h1{margin:0}.cover div{font-size:4rem}
+.hi{font:600 1.6rem/1.4 'Dancing Script',cursive;color:var(--red)}
+.love{text-align:center;font:700 2.1rem/1.4 'Dancing Script',cursive;color:var(--red)}
+.nav{display:flex;gap:16px;margin-top:22px}
+.nav button{font:inherit;color:var(--paper);background:none;border:1px solid #fbf5e988;border-radius:99px;padding:9px 22px;cursor:pointer}
+.nav button:disabled{opacity:.3;cursor:default}
+</style>
+<main class="book">
+<section class="leaf cover"><div aria-hidden="true">🎄</div><h1>Merry Christmas</h1><p><em>A letter for you. Tap to open.</em></p></section>
+<section class="leaf">
+<p class="hi">Merry Christmas, hello, ako nanaman hehe,</p>
+<p>I just want to thank you sa mga memories natin this year, thank you kase I get to watch you blossom into a fine woman, thank you for a wonderful year you gave me.</p>
+</section>
+<section class="leaf">
+<p>We may have had our ups and downs but we kept going anyway. It's a shame that we almost had it but couldn't.</p>
+<p>But even though we couldn't, I just want to tell you that</p>
+<p class="love">I love you, I still do, and always will be.</p>
+</section>
+<section class="leaf">
+<p>I'll always be your number 1 supporter from afar. I'll still hear you out whenever you have any problem. I'll still help you when you need me no questions asked, just chat me or call me.</p>
+<p class="love">I'll always make time for you.</p>
+</section>
+</main>
+<nav class="nav"><button id="back" type="button">Back</button><button id="next" type="button">Open</button></nav>
+<script>
+const leaves=[...document.querySelectorAll('.leaf')],back=document.getElementById('back'),next=document.getElementById('next');
+let page=0;
+function show(n){
+  page=Math.max(0,Math.min(n,leaves.length-1));
+  leaves.forEach((l,i)=>{l.classList.toggle('turned',i<page);l.inert=i!==page;l.style.zIndex=leaves.length-i});
+  document.querySelector('.book').classList.toggle('open',page>0);
+  back.disabled=page===0;next.disabled=page===leaves.length-1;
+  next.textContent=page?'Next':'Open';
+}
+leaves.forEach((l,i)=>l.addEventListener('click',()=>show(i+1)));
+back.onclick=()=>show(page-1);next.onclick=()=>show(page+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(page+1);if(e.key==='ArrowLeft')show(page-1)});
+const book=document.querySelector('.book');
+let x=null,y=0,swiped=false;
+book.addEventListener('pointerdown',e=>{swiped=false;x=e.isPrimary?e.clientX:null;y=e.clientY});
+addEventListener('pointercancel',()=>x=null);
+addEventListener('pointerup',e=>{
+  if(x===null)return;
+  const dx=e.clientX-x,dy=e.clientY-y;x=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){swiped=true;show(page+(dx<0?1:-1))}
+});
+book.addEventListener('click',e=>{if(swiped){e.stopPropagation();swiped=false}},true);
+show(0);
+</script>
+<style>
+.flake{position:fixed;top:-20px;color:#fff;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh) rotate(360deg)}}
+</style>
+<script>
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  for(let i=0;i<40;i++){
+    const f=document.createElement('span');
+    f.className='flake';f.textContent='❄';f.setAttribute('aria-hidden','true');
+    f.style.cssText=`left:${Math.random()*100}vw;font-size:${8+Math.random()*14}px;opacity:${.25+Math.random()*.5};animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;
+    document.body.appendChild(f);
+  }
+}
+</script>
+</body>
+</html>
